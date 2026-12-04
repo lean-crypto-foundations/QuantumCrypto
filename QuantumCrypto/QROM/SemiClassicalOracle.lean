@@ -88,7 +88,7 @@ namespace Quantum.QROM
 
 section Branch
 
-variable {d : Type*} [Fintype d] {α β : Type}
+variable {d : Type*} [Fintype d] [DecidableEq d] {α β : Type}
 
 open Classical in
 /-- The branch of `qpure a` is the identity at `a` and zero elsewhere. -/
@@ -122,7 +122,7 @@ theorem qbind_qpure_branch_of_ne (I : QComp d α) (g : α → β) (b : β)
   simp only [qpure_branch_apply, hb, ite_false, tsum_zero]
 
 /-- The branch of a unitary channel is conjugation by the unitary. -/
-theorem unitaryChannel_branch_apply [DecidableEq d] (U : Matrix.unitaryGroup d ℂ)
+theorem unitaryChannel_branch_apply (U : Matrix.unitaryGroup d ℂ)
     (ρ : Matrix d d ℂ) :
     (unitaryChannel U).branch () ρ = (U : Matrix d d ℂ) * ρ * (U : Matrix _ _ ℂ)ᴴ :=
   rfl
@@ -296,7 +296,7 @@ theorem scOracleQ_branch_true (H : Fin m → Fin n) (S : Finset (Fin m))
   unfold scOracleQ
   rw [qbind_bool_branch, qbind_unit_branch, qbind_unit_branch, qpure_branch_apply,
     qpure_branch_apply, measProj_branch_true, measProj_branch_false, projS_conjTranspose]
-  simp [oracleQ]
+  simp [oracleQ, unitaryChannel_branch_apply]
 
 /-- The `false` branch of the semi-classical oracle: project onto the complement of
     `S`, then query. -/
@@ -309,7 +309,7 @@ theorem scOracleQ_branch_false (H : Fin m → Fin n) (S : Finset (Fin m))
   rw [qbind_bool_branch, qbind_unit_branch, qbind_unit_branch, qpure_branch_apply,
     qpure_branch_apply, measProj_branch_true, measProj_branch_false, conjTranspose_sub,
     conjTranspose_one, projS_conjTranspose]
-  simp [oracleQ]
+  simp [oracleQ, unitaryChannel_branch_apply]
 
 /-- At `S = ∅` the semi-classical oracle is the standard oracle with outcome
     `false`. -/
