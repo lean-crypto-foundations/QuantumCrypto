@@ -352,7 +352,7 @@ theorem sum_mul_prOut_eq (A : QAdv m n w q) (μ : (Fin m → Fin n) → ℝ≥0)
     ∑ H, (μ H : ℝ≥0∞) * prOut A H =
       ENNReal.ofReal (∑ H, ((μ H : ℝ) : ℂ) * prOutC A H).re := by
   rw [Complex.re_sum, ENNReal.ofReal_sum_of_nonneg fun H _ => by
-    rw [Complex.re_ofReal_mul]; exact mul_nonneg (μ H).2 (prOutC_re_nonneg A H)]
+    rw [Complex.re_ofReal_mul]; exact mul_nonneg (μ H).coe_nonneg (prOutC_re_nonneg A H)]
   refine Finset.sum_congr rfl fun H _ => ?_
   rw [Complex.re_ofReal_mul, ENNReal.ofReal_mul (μ H).coe_nonneg, ENNReal.ofReal_coe_nnreal,
     prOut_eq_ofReal_re]

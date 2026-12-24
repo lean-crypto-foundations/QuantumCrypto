@@ -193,7 +193,7 @@ theorem o2h_avg_sq_sharp (G : QGame m n w q ι) :
   have hsq : (((q : ℝ≥0∞) * prFindAvg G) ^ (1 / 2 : ℝ)) ^ 2 = (q : ℝ≥0∞) * prFindAvg G := by
     rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]; norm_num
   calc absDiff (prWin G) (prWin' G) ^ 2
-      ≤ (4 * ((q : ℝ≥0∞) * prFindAvg G) ^ (1 / 2 : ℝ)) ^ 2 := pow_le_pow_left' h 2
+      ≤ (4 * ((q : ℝ≥0∞) * prFindAvg G) ^ (1 / 2 : ℝ)) ^ 2 := pow_le_pow_left h 2
     _ = 16 * (q : ℝ≥0∞) * prFindAvg G := by rw [mul_pow, hsq, ← mul_assoc]; norm_num
 
 /-- The weaker squared form `|prWin G − prWin' G|² ≤ (4q)² · prFindAvg G` of

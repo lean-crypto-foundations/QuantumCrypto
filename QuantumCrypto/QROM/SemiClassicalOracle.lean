@@ -99,7 +99,7 @@ namespace Quantum.QROM
 
 section Branch
 
-variable {d : Type*} [Fintype d] [DecidableEq d] {α β : Type}
+variable {d : Type*} [Fintype d] {α β : Type}
 
 open Classical in
 /-- The branch of `qpure a` is the identity at `a` and zero elsewhere. -/

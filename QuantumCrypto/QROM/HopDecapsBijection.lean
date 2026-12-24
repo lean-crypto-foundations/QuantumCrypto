@@ -178,7 +178,7 @@ theorem keyAt_eq_none_of_not_mem_image {enc : M → Coin → C}
 def goodToCt (enc : M → Coin → C) (dec : C → Option M) (r : M → Coin)
     (m : {m : M // m ∈ Good enc dec r}) :
     {c : C // c ∈ (Good enc dec r).image (encAt enc r)} :=
-  ⟨encAt enc r m.1, Finset.mem_image_of_mem _ m.2⟩
+  ⟨encAt enc r m.val, Finset.mem_image_of_mem _ m.property⟩
 
 omit [Fintype C] [Fintype Coin] [DecidableEq Coin] in
 /-- The ciphertext map is a bijection from the good messages onto their
@@ -187,8 +187,8 @@ theorem goodToCt_bijective (enc : M → Coin → C) (dec : C → Option M)
     (r : M → Coin) : Function.Bijective (goodToCt enc dec r) := by
   constructor
   · intro a b h
-    exact Subtype.ext (encAt_injOn_good enc dec r (Finset.mem_coe.2 a.2)
-      (Finset.mem_coe.2 b.2) (congrArg Subtype.val h))
+    exact Subtype.ext (encAt_injOn_good enc dec r (Finset.mem_coe.2 a.property)
+      (Finset.mem_coe.2 b.property) (congrArg Subtype.val h))
   · rintro ⟨c, hc⟩
     obtain ⟨m, hm, hmc⟩ := Finset.mem_image.1 hc
     exact ⟨⟨m, hm⟩, Subtype.ext hmc⟩

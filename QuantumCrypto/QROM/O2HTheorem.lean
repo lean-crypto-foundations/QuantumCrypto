@@ -207,7 +207,7 @@ end Norm
 
 section Branch
 
-variable {d : Type*} [Fintype d] [DecidableEq d] {α β : Type}
+variable {d : Type*} [Fintype d] {α β : Type}
 
 /-- The branch of a bind is the sum over the intermediate outcomes. -/
 theorem qbind_branch_apply (I : QComp d α) (f : α → QComp d β) (b : β)
@@ -704,7 +704,7 @@ theorem o2h_sq (A : QAdv m n w q) (H H' : Fin m → Fin n) (S : Finset (Fin m))
   have hsq : (((q : ℝ≥0∞) * prFind A H S) ^ (1 / 2 : ℝ)) ^ 2 = (q : ℝ≥0∞) * prFind A H S := by
     rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]; norm_num
   calc absDiff (prOut A H) (prOut A H') ^ 2
-      ≤ (4 * ((q : ℝ≥0∞) * prFind A H S) ^ (1 / 2 : ℝ)) ^ 2 := pow_le_pow_left' h 2
+      ≤ (4 * ((q : ℝ≥0∞) * prFind A H S) ^ (1 / 2 : ℝ)) ^ 2 := pow_le_pow_left h 2
     _ = 16 * (q : ℝ≥0∞) * prFind A H S := by rw [mul_pow, hsq, ← mul_assoc]; norm_num
 
 /-- The weaker squared form `|Pr[out = 1 : A^H] − Pr[out = 1 : A^{H'}]|² ≤ (4q)² · Pr[Find]`

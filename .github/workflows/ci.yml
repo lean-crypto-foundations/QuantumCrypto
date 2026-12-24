@@ -21,7 +21,7 @@ jobs:
       # deleted. Update QF_REV in the pull request that needs a newer QuantumFoundations.
       - name: QuantumFoundations beside the checkout, at QF_REV
         env:
-          QF_REV: 30465c1778273a4f1786dbed05f07006a2ad2a1c
+          QF_REV: b7537fa8e99effb1c75917d6f843a8b11a103df6
         run: |
           git init -q ../QuantumFoundations
           git -C ../QuantumFoundations fetch -q --depth 1 \
