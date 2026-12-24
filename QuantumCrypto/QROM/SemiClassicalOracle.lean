@@ -82,17 +82,6 @@ open Matrix Quantum Quantum.TensorProduct
 
 noncomputable section
 
-namespace Quantum.UnitaryChannel
-
-/-- The branch of the unitary channel of `U` maps `ρ ↦ U ρ Uᴴ` (unfolding lemma of
-`unitaryChannel`). -/
-@[simp]
-theorem unitaryChannel_branch {d : Type*} [Fintype d] [DecidableEq d]
-    (U : Matrix.unitaryGroup d ℂ) (u : Unit) (ρ : Matrix d d ℂ) :
-    (unitaryChannel U).branch u ρ = (U : Matrix d d ℂ) * ρ * (U : Matrix d d ℂ)ᴴ := rfl
-
-end Quantum.UnitaryChannel
-
 namespace Quantum.QROM
 
 /-! ## Branch lemmas for `qbind` over `Unit` and `Bool` -/
