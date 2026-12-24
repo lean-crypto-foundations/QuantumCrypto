@@ -62,7 +62,7 @@ per-function unitary `oracleU m n w H`, on one query register `Fin m × Fin n`
 and one work register `Fin w`. A `QAdv m n w q` alternates `q + 1` unitaries
 with `q` oracle calls and produces a classical output by one final projective
 measurement; its initial state is a field of the adversary. The O2H bound of
-`Quantum/QROM/O2HTheorem.lean` is proved from the run-level identities of this
+`QuantumCrypto.QROM.O2HTheorem` is proved from the run-level identities of this
 module.
 
 ## References
@@ -81,6 +81,17 @@ open Matrix Quantum Quantum.TensorProduct
   Quantum.UnitaryChannel Quantum.Measurement
 
 noncomputable section
+
+namespace Quantum.UnitaryChannel
+
+/-- The branch of the unitary channel of `U` maps `ρ ↦ U ρ Uᴴ` (unfolding lemma of
+`unitaryChannel`). -/
+@[simp]
+theorem unitaryChannel_branch {d : Type*} [Fintype d] [DecidableEq d]
+    (U : Matrix.unitaryGroup d ℂ) (u : Unit) (ρ : Matrix d d ℂ) :
+    (unitaryChannel U).branch u ρ = (U : Matrix d d ℂ) * ρ * (U : Matrix d d ℂ)ᴴ := rfl
+
+end Quantum.UnitaryChannel
 
 namespace Quantum.QROM
 
@@ -120,12 +131,6 @@ theorem qbind_qpure_branch_of_ne (I : QComp d α) (g : α → β) (b : β)
     (QComp.qbind I (fun a => QComp.qpure (g a))).branch b ρ = 0 := by
   change ∑' a, (QComp.qpure (g a) : QComp d β).branch b (I.branch a ρ) = 0
   simp only [qpure_branch_apply, hb, ite_false, tsum_zero]
-
-/-- The branch of a unitary channel is conjugation by the unitary. -/
-theorem unitaryChannel_branch_apply (U : Matrix.unitaryGroup d ℂ)
-    (ρ : Matrix d d ℂ) :
-    (unitaryChannel U).branch () ρ = (U : Matrix d d ℂ) * ρ * (U : Matrix _ _ ℂ)ᴴ :=
-  rfl
 
 end Branch
 
@@ -296,7 +301,7 @@ theorem scOracleQ_branch_true (H : Fin m → Fin n) (S : Finset (Fin m))
   unfold scOracleQ
   rw [qbind_bool_branch, qbind_unit_branch, qbind_unit_branch, qpure_branch_apply,
     qpure_branch_apply, measProj_branch_true, measProj_branch_false, projS_conjTranspose]
-  simp [oracleQ, unitaryChannel_branch_apply]
+  simp [oracleQ, UnitaryChannel.unitaryChannel_branch]
 
 /-- The `false` branch of the semi-classical oracle: project onto the complement of
     `S`, then query. -/
@@ -309,7 +314,7 @@ theorem scOracleQ_branch_false (H : Fin m → Fin n) (S : Finset (Fin m))
   rw [qbind_bool_branch, qbind_unit_branch, qbind_unit_branch, qpure_branch_apply,
     qpure_branch_apply, measProj_branch_true, measProj_branch_false, conjTranspose_sub,
     conjTranspose_one, projS_conjTranspose]
-  simp [oracleQ, unitaryChannel_branch_apply]
+  simp [oracleQ, UnitaryChannel.unitaryChannel_branch]
 
 /-- At `S = ∅` the semi-classical oracle is the standard oracle with outcome
     `false`. -/
