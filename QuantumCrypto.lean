@@ -5,8 +5,12 @@ Authors: Bas Spitters
 -/
 module
 
+public import QuantumCrypto.ForMathlib.Matrix.ProjectorRewinding
+public import QuantumCrypto.QROM.CollisionBound
+public import QuantumCrypto.QROM.CollisionExtract
 public import QuantumCrypto.QROM.CompressedOracle
 public import QuantumCrypto.QROM.CompressedOracleLocal
+public import QuantumCrypto.QROM.FiatShamir
 public import QuantumCrypto.QROM.FindToGuessGeneral
 public import QuantumCrypto.QROM.GenericSearchUniform
 public import QuantumCrypto.QROM.HopDecapsBijection
@@ -18,7 +22,9 @@ public import QuantumCrypto.QROM.OracleLaws
 public import QuantumCrypto.QROM.OracleRegisterMixture
 public import QuantumCrypto.QROM.OracleRegisterProbe
 public import QuantumCrypto.QROM.PermUnitaryCore
+public import QuantumCrypto.QROM.PredicateBound
 public import QuantumCrypto.QROM.QAdvGame
+public import QuantumCrypto.QROM.Rewinding
 public import QuantumCrypto.QROM.SearchOffChallenge
 public import QuantumCrypto.QROM.SemiClassicalOracle
 public import QuantumCrypto.QROM.SparseSearch
